@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduAlign AI - 商业计划书路演</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Inter:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --primary: #4f46e5;
+            --primary-soft: #eef2ff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --bg-main: #fcfcfd;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            height: 100vh;
+            width: 100vw;
+            padding: 4rem 6rem;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide.active {
+            display: flex;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s ease;
+        }
+
+        .progress-indicator {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+            z-index: 50;
+        }
+
+        .nav-btn {
+            width: 3.5rem;
+            height: 3.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s;
+        }
+
+        .code-font {
+            font-family: 'Fira Code', 'Cascadia Code', monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progress" class="progress-indicator" style="width: 0%"></div>
+
+    <div class="fixed bottom-10 right-12 z-50 flex gap-4">
+        <button onclick="prevSlide()" class="nav-btn">
+            <i data-lucide="chevron-left" class="text-slate-600"></i>
+        </button>
+        <button onclick="nextSlide()" class="nav-btn bg-indigo-600 border-none">
+            <i data-lucide="chevron-right" class="text-white"></i>
+        </button>
+    </div>
+
+    <div id="presentation">
+
+        <section class="slide active items-center text-center">
+            <div class="space-y-8 max-w-5xl">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 text-indigo-700 rounded-full text-sm font-bold tracking-wide animate-pulse">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    EduAlign AI 商业计划书
+                </div>
+                <h1 class="text-7xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                    大学 STEM <br/>
+                    <span class="text-indigo-600">启发式对齐助教</span>
+                </h1>
+                <p class="text-2xl text-slate-500 max-w-3xl mx-auto font-light leading-relaxed">
+                    基于 Socratic Method 的个性化 LLM 智能体，确保学术诚信并提升学习效率
+                </p>
+                <div class="pt-12 flex justify-center items-center gap-8 border-t border-slate-100 mt-12 w-full">
+                    <div class="text-left">
+                        <p class="text-xs uppercase tracking-widest text-slate-400 mb-1">汇报人</p>
+                        <p class="font-bold text-slate-700">陆鎏安 / 12312812</p>
+                    </div>
+                    <div class="w-px h-10 bg-slate-200"></div>
+                    <div class="text-left">
+                        <p class="text-xs uppercase tracking-widest text-slate-400 mb-1">汇报日期</p>
+                        <p class="font-bold text-slate-700">2025年12月22日</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="grid grid-cols-2 gap-20 items-center">
+                <div class="space-y-8">
+                    <h2 class="text-5xl font-bold text-slate-900">执行摘要</h2>
+                    <p class="text-xl text-slate-500 leading-relaxed">我们的核心愿景与商业定位：</p>
+                    <div class="space-y-6">
+                        <div class="flex gap-5">
+                            <div class="shrink-0 w-12 h-12 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-600">
+                                <i data-lucide="eye"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-1">核心愿景</h3>
+                                <p class="text-slate-500">打造每个大学生口袋里的苏格拉底式导师。</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-5">
+                            <div class="shrink-0 w-12 h-12 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-600">
+                                <i data-lucide="target"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-1">商业定位</h3>
+                                <p class="text-slate-500">专注于大学高阶 STEM 课程的对齐助教（如线代、量子物理）。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-10 bg-indigo-600 text-white space-y-6">
+                    <h3 class="text-2xl font-bold border-b border-indigo-400 pb-4">财务目标</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3"><i data-lucide="trending-up"></i> 通过订阅制服务实现盈利</li>
+                        <li class="flex items-center gap-3"><i data-lucide="log-out"></i> 为投资者提供清晰退出路径</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="flex gap-16 items-start">
+                <div class="w-1/2 space-y-8">
+                    <h2 class="text-5xl font-bold">项目背景与现状</h2>
+                    <p class="text-xl text-slate-500 leading-relaxed">目前已进入原型开发阶段：</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                            <p class="text-3xl font-extrabold text-indigo-600 mb-1">2000条</p>
+                            <p class="text-sm font-bold text-slate-500">高质量精炼数据</p>
+                        </div>
+                        <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                            <p class="text-3xl font-extrabold text-emerald-600 mb-1">Qwen系</p>
+                            <p class="text-sm font-bold text-slate-500">数据合成与过滤</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 italic border-l-4 border-indigo-600 pl-4">
+                        测试显示：模型在矩阵特征值解释、快排复杂度分析等领域表现优异。
+                    </p>
+                </div>
+                <div class="w-1/2 card p-8 space-y-6">
+                    <h3 class="text-2xl font-bold">技术竞争力</h3>
+                    <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-xl">
+                        <div class="w-12 h-12 bg-indigo-600 text-white rounded-lg flex items-center justify-center"><i data-lucide="code"></i></div>
+                        <p class="font-medium text-slate-700">利用 SFT+DPO 后训练流水线确保“导师级”回复</p>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-xl">
+                        <div class="w-12 h-12 bg-red-500 text-white rounded-lg flex items-center justify-center"><i data-lucide="x-circle"></i></div>
+                        <p class="font-medium text-slate-700">严格拒绝生硬给出答案，维护学术诚信</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide items-center text-center">
+            <h2 class="text-5xl font-bold mb-16">产品与核心服务</h2>
+            <div class="grid grid-cols-3 gap-8 w-full">
+                <div class="card p-10 space-y-6">
+                    <div class="w-16 h-16 bg-indigo-600 text-white rounded-2xl flex items-center justify-center mx-auto shadow-xl shadow-indigo-100">
+                        <i data-lucide="book-open" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold">启发式引导</h3>
+                    <p class="text-slate-500">侧重启发式引导，拆解逻辑步骤，而非直接给出答案。</p>
+                </div>
+                <div class="card p-10 space-y-6 transform translate-y-8 border-indigo-400 border-2">
+                    <div class="w-16 h-16 bg-emerald-500 text-white rounded-2xl flex items-center justify-center mx-auto shadow-xl shadow-emerald-100">
+                        <i data-lucide="users" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold">多智能体协同</h3>
+                    <p class="text-slate-500">包含 Planner Agent (角色设定) 与 Feedback Agent (干预生成)。</p>
+                </div>
+                <div class="card p-10 space-y-6">
+                    <div class="w-16 h-16 bg-blue-500 text-white rounded-2xl flex items-center justify-center mx-auto shadow-xl shadow-blue-100">
+                        <i data-lucide="cpu" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold">技术底座</h3>
+                    <p class="text-slate-500">基于 Qwen2.5-0.5B 基座模型，具备极高推理效率与部署灵活性。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <h2 class="text-5xl font-bold mb-12">市场痛点与竞争对比</h2>
+            <div class="grid grid-cols-2 gap-16">
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-slate-800">市场痛点</h3>
+                    <div class="p-6 bg-red-50 rounded-2xl border border-red-100 flex items-center gap-4">
+                        <i data-lucide="dollar-sign" class="text-red-600"></i>
+                        <p class="text-red-800 font-medium">大学专业课辅导成本极高且效率低下</p>
+                    </div>
+                    <div class="p-6 bg-red-50 rounded-2xl border border-red-100 flex items-center gap-4">
+                        <i data-lucide="alert-triangle" class="text-red-600"></i>
+                        <p class="text-red-800 font-medium">现有 AI 工具缺乏学术深度，沦为答题机</p>
+                    </div>
+                    <p class="text-slate-500 mt-4"><b>目标细分：</b> 锁定全球理工科大学生及相关科研机构。</p>
+                </div>
+                <div class="bg-white rounded-3xl p-2 border border-slate-100 shadow-xl overflow-hidden">
+                    <table class="w-full text-sm">
+                        <thead class="bg-slate-900 text-white">
+                            <tr>
+                                <th class="p-4 text-left">竞品维度</th>
+                                <th class="p-4">竞品 (如Chegg)</th>
+                                <th class="p-4 bg-indigo-600">EduAlign AI</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y text-center">
+                            <tr>
+                                <td class="p-4 font-bold text-left">内容定位</td>
+                                <td class="p-4">泛教育/静态答案</td>
+                                <td class="p-4 text-emerald-500 font-bold">高阶 STEM 推导</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-bold text-left">学术诚信</td>
+                                <td class="p-4 text-red-500">较低</td>
+                                <td class="p-4 text-emerald-500 font-bold">严守合规</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-bold text-left">交互逻辑</td>
+                                <td class="p-4">直接给答案</td>
+                                <td class="p-4 text-indigo-600 font-bold">苏格拉底式引导</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <h2 class="text-5xl font-bold mb-12">营销与增长策略</h2>
+            <div class="grid grid-cols-2 gap-12">
+                <div class="card p-8 border-l-8 border-l-indigo-600 space-y-4">
+                    <h3 class="text-2xl font-bold flex items-center gap-2">
+                        <i data-lucide="tag" class="text-indigo-600"></i> 定价策略
+                    </h3>
+                    <p class="text-slate-500">采用<b>需求定价法</b>，针对个人用户与高校机构设定分级订阅模式。</p>
+                </div>
+                <div class="card p-8 border-l-8 border-l-emerald-500 space-y-4">
+                    <h3 class="text-2xl font-bold flex items-center gap-2">
+                        <i data-lucide="megaphone" class="text-emerald-500"></i> 推广组合
+                    </h3>
+                    <ul class="text-slate-500 space-y-2">
+                        <li>• 学术论文发表 & 行业展会推广</li>
+                        <li>• 开发者社区提供开源 API 接口</li>
+                        <li>• 建立品牌影响力与技术口碑</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <h2 class="text-5xl font-bold mb-12">生产与运营保障</h2>
+            <div class="grid grid-cols-2 gap-16 items-center">
+                <div class="space-y-6">
+                    <div class="p-6 bg-slate-50 rounded-2xl">
+                        <h4 class="font-bold text-indigo-600 mb-2">数据供应链</h4>
+                        <p class="text-slate-600">持续利用百炼平台 <b>LLM-as-a-Judge</b> 机制，确保样本评分 Score ≥ 7.5。</p>
+                    </div>
+                    <div class="p-6 bg-slate-50 rounded-2xl">
+                        <h4 class="font-bold text-emerald-600 mb-2">技术运维</h4>
+                        <p class="text-slate-600">采用梯度累积和余弦退火策略优化训练成本，实现平滑生产转换。</p>
+                    </div>
+                </div>
+                <div class="card p-8 bg-slate-900 text-indigo-300">
+                    <h4 class="text-white font-bold mb-4">管理团队优势</h4>
+                    <p class="text-sm leading-relaxed">
+                        团队成员在 LLM 训练优化、多智能体交互及 STEM 教学法方面拥有丰富实战经验，确保可持续发展。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <h2 class="text-5xl font-bold mb-12">财务预测与退出机制</h2>
+            <div class="grid grid-cols-3 gap-8">
+                <div class="card p-8 text-center space-y-4">
+                    <p class="text-sm font-bold text-slate-400">盈亏平衡点</p>
+                    <p class="text-4xl font-black text-indigo-600">3-4 年</p>
+                    <p class="text-xs text-slate-500">预计实现盈亏平衡</p>
+                </div>
+                <div class="card p-8 text-center space-y-4">
+                    <p class="text-sm font-bold text-slate-400">关注重点</p>
+                    <p class="text-xl font-bold text-slate-700">订阅增长率</p>
+                    <p class="text-xs text-slate-500">& 计算资源支出</p>
+                </div>
+                <div class="card p-8 text-center space-y-4 border-red-100 bg-red-50">
+                    <p class="text-sm font-bold text-red-400">风险规避</p>
+                    <p class="text-base font-bold text-red-700">repetition_penalty</p>
+                    <p class="text-xs text-red-500">通过干预逻辑实时修正幻觉</p>
+                </div>
+            </div>
+            <div class="mt-12 card p-8 text-center border-emerald-500 border-2">
+                <h3 class="text-2xl font-bold text-emerald-600 mb-2">退出机制 (Exit)</h3>
+                <p class="text-slate-600">主要路径：被教育科技巨头并购，或通过持续现金流实现股东收益最大化。</p>
+            </div>
+        </section>
+
+        <section class="slide items-center text-center">
+            <div class="w-24 h-24 bg-indigo-600 rounded-3xl flex items-center justify-center mb-10 shadow-2xl shadow-indigo-200">
+                <i data-lucide="graduation-cap" class="w-12 h-12 text-white"></i>
+            </div>
+            <h2 class="text-6xl font-extrabold mb-6">EduAlign AI</h2>
+            <p class="text-2xl text-slate-400 font-light mb-16">
+                “让每一位大学生，都拥有一个随身的高阶逻辑导师。”
+            </p>
+            <div class="flex gap-4">
+                <div class="px-6 py-3 bg-slate-900 text-white rounded-2xl font-bold">谢谢观看</div>
+                <div class="px-6 py-3 border border-slate-200 rounded-2xl font-bold text-slate-500">Q & A</div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const progress = document.getElementById('progress');
+
+        function updateProgress() {
+            const percent = (currentSlide / (slides.length - 1)) * 100;
+            progress.style.width = percent + '%';
+        }
+
+        function showSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            slides[index].classList.add('active');
+            currentSlide = index;
+            updateProgress();
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                showSlide(currentSlide + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        updateProgress();
+    </script>
+</body>
+</html>
